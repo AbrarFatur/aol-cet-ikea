@@ -5,11 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rewards | AOL CET IKEA (student prototype)</title>
 <meta name="description" content="Student concept prototype for a better furniture shopping website. Not affiliated with IKEA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🛋️%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main><h1>Rewards</h1><p>Earn points and badges for reviews and purchases.</p><p class="note">This page is built in a later stage of the prototype.</p><a class="btn" href="shop.html">Back to shop</a></main>
+<main>
+  <h1>Rewards</h1>
+  <div class="pdp">
+    <div>
+      <div class="panel"><div class="row" style="justify-content:space-between"><b id="lvl"></b><span id="pts" style="font-size:1.6rem;font-weight:800"></span></div>
+        <div class="lvl" style="margin:10px 0"><i id="bar"></i></div><p class="muted" id="nxt"></p></div>
+      <h2>Badges</h2><div class="badges" id="bdg"></div>
+    </div>
+    <div>
+      <div class="panel"><b>How to earn</b>
+        <table class="spec"><tr><td>Explore a product in 3D</td><td>+10</td></tr><tr><td>Place a product in your room (AR)</td><td>+20</td></tr><tr><td>Finish Room Match</td><td>+20</td></tr><tr><td>Write a review</td><td>+50</td></tr><tr><td>Place an order</td><td>+1 per Rp10.000</td></tr></table></div>
+      <div class="panel"><b>Redeem</b><p>500 points = Rp50.000 voucher for your next checkout.</p><button class="btn acc" id="redeem">Redeem 500 points</button><p id="vch"></p></div>
+      <div class="panel"><b>History</b><div id="log"></div></div>
+    </div>
+  </div>
+  <p class="muted">Points and badges are a demo and are saved only in this browser.</p>
+</main>
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
+<script src="js/features.js"></script>
 <script>layout("rewards.html");</script>
+<script>
+function draw() {
+  const s = rewards.state(), l = rewards.level(), n = rewards.next();
+  $("#lvl").textContent = l.name + " member"; $("#pts").textContent = s.points + " pts";
+  $("#bar").style.width = n ? Math.round((s.points - l.min) / (n.min - l.min) * 100) + "%" : "100%";
+  $("#nxt").textContent = n ? `${n.min - s.points} points to ${n.name}` : "Top level reached";
+  $("#bdg").innerHTML = Object.entries(BADGES).map(([k, b]) => `<div class="bdg ${s.badges.includes(k) ? "got" : ""}"><div class="i">${b.icon}</div><b>${b.name}</b><div class="muted">${b.how}</div></div>`).join("");
+  $("#log").innerHTML = s.log.map(x => `<div class="sum"><span>${x.why}</span><span>${x.pts > 0 ? "+" : ""}${x.pts}</span></div>`).join("") || `<p class="muted">No points yet. <a href="room-match.html">Start with Room Match</a>.</p>`;
+  const v = store.get("voucher", null); $("#vch").innerHTML = v ? `Your voucher: <b>${v.code}</b> (${rp(v.value)}), used automatically at checkout.` : "";
+}
+$("#redeem").onclick = () => { if (store.get("voucher", null)) return toast("You already have a voucher."); if (!rewards.spend(500)) return toast("You need 500 points."); store.set("voucher", { code: "HOME" + Math.floor(1000 + Math.random() * 9000), value: 50000 }); draw(); };
+draw();
+</script>
 </body></html>

@@ -86,4 +86,5 @@ function layout(active) {
     <footer><p><b>AOL CET IKEA</b> is a concept prototype by Group 3, BC81, Binus University Bandung (2026).</p>
     <p>Product names, prices and sizes copied from ikea.co.id on ${DATA_DATE} for study only. Drawings and 3D models were made by the team from published sizes. <a href="about.html">About and sources</a></p></footer>`);
   renderCartBadge();
+  if (typeof mountChat === "function") mountChat();
 }

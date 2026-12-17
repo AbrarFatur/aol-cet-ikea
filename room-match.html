@@ -5,11 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Room Match | AOL CET IKEA (student prototype)</title>
 <meta name="description" content="Student concept prototype for a better furniture shopping website. Not affiliated with IKEA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🛋️%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main><h1>Room Match</h1><p>Tell us your room size, style and budget, and get a matching set.</p><p class="note">This page is built in a later stage of the prototype.</p><a class="btn" href="shop.html">Back to shop</a></main>
+<main>
+  <h1>Room Match</h1>
+  <p>Tell us about your room. Our recommender picks a furniture set that fits the space, your style and your budget.</p>
+  <form id="rm" class="panel" style="display:grid;gap:12px;max-width:640px">
+    <label>Which room?<br><select id="room"><option value="bedroom">Bedroom</option><option value="living">Living room</option></select></label>
+    <div class="row"><label>Room length (m)<br><input id="len" type="number" step="0.1" min="2" max="8" value="3"></label><label>Room width (m)<br><input id="wid" type="number" step="0.1" min="2" max="8" value="3"></label></div>
+    <div>Style you like (pick one or more)<div class="filters" id="sty"></div></div>
+    <label>Budget for this room: <b id="bud-v"></b><br><input id="bud" type="range" min="3000000" max="15000000" step="250000" value="7000000" style="width:100%"></label>
+    <button class="btn acc">Match my room</button>
+  </form>
+  <div id="out"></div>
+</main>
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
+<script src="js/features.js"></script>
 <script>layout("room-match.html");</script>
+<script>
+const chosen = new Set(["minimal"]);
+const drawSty = () => $("#sty").innerHTML = STYLES.map(s => `<button type="button" class="chip ${chosen.has(s) ? "on" : ""}" data-s="${s}">${s[0].toUpperCase() + s.slice(1)}</button>`).join("");
+$("#sty").onclick = e => { const s = e.target.dataset.s; if (!s) return; chosen.has(s) ? chosen.delete(s) : chosen.add(s); if (!chosen.size) chosen.add(s); drawSty(); };
+const bud = () => $("#bud-v").textContent = rp(+$("#bud").value); $("#bud").oninput = bud; bud(); drawSty();
+const prev = store.get("profile", null);
+if (prev) { $("#room").value = prev.room; $("#len").value = prev.length; $("#wid").value = prev.width; $("#bud").value = prev.budget; chosen.clear(); prev.styles.forEach(s => chosen.add(s)); drawSty(); bud(); }
+$("#rm").onsubmit = e => {
+  e.preventDefault();
+  const q = { room: $("#room").value, length: +$("#len").value, width: +$("#wid").value, styles: [...chosen], budget: +$("#bud").value };
+  store.set("profile", q);
+  const sets = roomMatch(q);
+  rewards.earn(20, "Finished Room Match", "match"); rewards.badge("matcher");
+  if (!sets.length) { $("#out").innerHTML = `<div class="panel"><b>No set fits yet.</b><p>Try a bigger budget or a larger room size. Or <a href="shop.html?room=${q.room}">browse single items</a>.</p></div>`; return; }
+  $("#out").innerHTML = `<h2>Your best matches for a ${q.length} × ${q.width} m ${q.room === "living" ? "living room" : "bedroom"}</h2>` + sets.map((s, i) => `
+    <div class="panel set"><div class="row" style="justify-content:space-between"><b>${i === 0 ? "Best match" : "Option " + (i + 1)}</b><span class="badge">Match score ${Math.round(s.score * 100)}%</span></div>
+    <div class="set-items">${s.pick.map(card).join("")}</div>
+    <p class="muted">Why: style match ${Math.round(s.style * 100)}% · uses ${Math.round(s.floorShare * 100)}% of the floor, leaving space to move · total ${rp(s.total)} of your ${rp(q.budget)} budget.</p>
+    <div class="row"><b style="font-size:1.15rem">${rp(s.total)}</b><button class="btn" data-set="${s.pick.map(p => p.id).join(",")}">Add whole set to cart</button></div></div>`).join("")
+    + `<p class="muted">How it works: each product has style tags and real measurements. The recommender scores every possible set by style similarity (55%), free floor space (25%) and budget use (20%), and drops sets that do not fit the walls, take more than 45% of the floor, or cost more than your budget.</p>`;
+  $("#out").scrollIntoView({ behavior: "smooth" });
+};
+$("#out").onclick = e => { const ids = e.target.dataset.set; if (!ids) return; ids.split(",").forEach(id => cart.add(id)); e.target.textContent = "Added ✓"; };
+</script>
 </body></html>

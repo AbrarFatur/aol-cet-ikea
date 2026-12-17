@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product | AOL CET IKEA (student prototype)</title>
 <meta name="description" content="Student concept prototype for a better furniture shopping website. Not affiliated with IKEA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🛋️%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<script type="module" src="vendor/model-viewer.min.js"></script>
 </head>
 <body>
 <main id="pdp"></main>
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
+<script src="js/features.js"></script>
 <script>layout("shop.html");</script>
 <script>
 const p = byId(qs("id")) || PRODUCTS[0];
@@ -19,23 +22,105 @@ $("#pdp").innerHTML = `
   <p class="muted"><a href="shop.html">Shop</a> / <a href="shop.html?room=${p.room}">${p.room === "living" ? "Living room" : "Bedroom"}</a></p>
   <div class="pdp">
     <div>
-      <div class="panel" style="padding:0;overflow:hidden">${drawProduct(p, 520)}</div>
-      <div class="panel" id="ar-slot"><b>Try it in your room</b><p class="muted">3D and AR view comes in the next stage.</p></div>
+      <div class="panel" style="position:relative">
+        <b>Try it in your room</b> <span class="badge">3D + AR, true size</span>
+        <model-viewer id="mv" src="models/${p.id}.glb" alt="3D model of ${p.name}, ${p.w} by ${p.d} by ${p.h} cm"
+          ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+          camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1.05" auto-rotate camera-orbit="35deg 70deg auto">
+          <button slot="ar-button" class="btn acc ar-btn">📱 View in your room</button>
+        </model-viewer>
+        <p class="muted" id="ar-hint">Drag to rotate. On a phone, tap "View in your room" to place it on your floor at real size.</p>
+        <div class="fit"><label>Your free wall space (cm) <input id="wall" type="number" min="30" placeholder="e.g. 200" style="width:110px"></label><span id="fit-out"></span></div>
+      </div>
+      <div class="panel" id="also"></div>
     </div>
     <div>
       <h1 style="margin-bottom:0">${p.name}</h1><p style="margin-top:0">${p.desc}</p>
       <div class="price">${p.was ? `<s>${rp(p.was)}</s> ` : ""}<strong style="font-size:1.6rem">${rp(p.price)}</strong></div>
-      ${p.bought ? `<p class="muted">${p.bought.toLocaleString("id-ID")} people have bought this item (ikea.co.id)</p>` : ""}
-      <div class="row" style="margin:12px 0"><input id="qty" type="number" min="1" value="1" style="width:80px"><button class="btn" id="add">Add to cart</button></div>
-      <p id="added" class="note" hidden>Added to cart. <a href="cart.html">Go to cart</a></p>
-      <div class="panel" id="cost-slot"><b>Delivery and total cost</b><p class="muted">Delivery calculator comes in the next stage. Assembly from ${rp(p.assembly)}.</p></div>
+      <p class="muted" id="rating"></p>
+      <div class="panel" id="cost">
+        <b>Know your total now</b>
+        <div class="row" style="margin:8px 0"><input id="pc" inputmode="numeric" maxlength="5" placeholder="Postal code, e.g. 40115" style="width:190px"><input id="qty" type="number" min="1" value="1" style="width:70px" aria-label="Quantity"></div>
+        <label class="row"><input type="radio" name="ship" value="home" checked> Home delivery</label>
+        <label class="row" id="cc-row"><input type="radio" name="ship" value="cc"> Click &amp; Collect (free, pick-up point)</label>
+        <label class="row"><input type="checkbox" id="asm"> Add assembly (from ${rp(ASSEMBLY_FROM)})</label>
+        <div id="cost-out" style="margin-top:8px"></div>
+        <button class="btn" id="add" style="width:100%;margin-top:8px">Add to cart</button>
+        <p id="added" class="note" hidden>Added to cart. <a href="cart.html">Go to cart</a></p>
+      </div>
       <div class="panel"><b>Measurements</b>
         <table class="spec"><tr><td>Width</td><td>${p.w} cm</td></tr><tr><td>Depth / length</td><td>${p.d} cm</td></tr><tr><td>Height</td><td>${p.h} cm</td></tr><tr><td>Colour</td><td>${p.colorName}</td></tr></table>
         <p class="muted">${p.note}</p></div>
-      <div class="panel" id="review-slot"><b>Reviews</b><p class="muted">Reviews and rewards come in the next stage.</p></div>
-      <p class="muted">Data source: <a href="${p.src}" target="_blank" rel="noopener">ikea.co.id</a>, copied ${DATA_DATE}.</p>
+      <div class="panel" id="reviews"></div>
+      <p class="muted">Data source: <a href="${p.src}" target="_blank" rel="noopener">ikea.co.id</a>, copied ${DATA_DATE}.${p.bought ? ` ikea.co.id shows ${p.bought.toLocaleString("en-US")} people bought this item.` : ""}</p>
     </div>
   </div>`;
+
+// ---- F1: 3D/AR + fit check ----
+const mv = $("#mv");
+mv.addEventListener("camera-change", e => { if (e.detail.source === "user-interaction") { rewards.earn(10, "Explored a product in 3D", "3d-" + p.id); rewards.badge("explorer"); } }, { once: false });
+mv.addEventListener("ar-status", e => { if (e.detail.status === "session-started") { rewards.earn(20, "Placed a product in your room (AR)", "ar-" + p.id); rewards.badge("explorer"); } });
+mv.addEventListener("load", () => { if (!mv.canActivateAR) $("#ar-hint").textContent = "AR needs a phone (Android Chrome or iPhone Safari). On this device you can rotate and zoom the true-size 3D model."; });
+$("#wall").oninput = e => {
+  const v = +e.target.value; if (!v) return $("#fit-out").textContent = "";
+  const free = v - p.w;
+  $("#fit-out").innerHTML = free >= 10 ? `<span class="ok">Fits. ${free} cm left over.</span>` : free >= 0 ? `<span class="bad">Very tight (${free} cm).</span>` : `<span class="bad">Too wide by ${-free} cm.</span>`;
+};
+
+// ---- F4: total cost on the product page ----
+if (!smallItem(p)) { $("#cc-row").innerHTML = `<span class="muted">Click &amp; Collect: not available for this large item (as on ikea.co.id for KLIPPAN).</span>`; }
+$("#pc").value = store.get("postal", "");
+function cost() {
+  const qty = Math.max(1, +$("#qty").value || 1), pc = $("#pc").value.trim(), ship = (document.querySelector("[name=ship]:checked") || {}).value || "home";
+  const asm = $("#asm").checked ? ASSEMBLY_FROM * qty : 0, z = zoneFor(pc);
+  if (/^\d{5}$/.test(pc)) store.set("postal", pc);
+  const goods = p.price * qty;
+  if (ship === "cc") { $("#cost-out").innerHTML = `<div class="sum"><span>Products</span><span>${rp(goods)}</span></div><div class="sum"><span>Click &amp; Collect</span><span>Free</span></div>${asm ? `<div class="sum"><span>Assembly</span><span>${rp(asm)}</span></div>` : ""}<div class="sum total"><span>Total</span><span>${rp(goods + asm)}</span></div><p class="muted">Ready to collect in about 3 days (prototype estimate).</p>`; return; }
+  if (!z) { $("#cost-out").innerHTML = `<p class="muted">Enter a 5-digit postal code to see delivery fee, date and total.</p><div class="sum"><span>Products</span><span>${rp(goods)}</span></div>`; return; }
+  $("#cost-out").innerHTML = `<div class="sum"><span>Products</span><span>${rp(goods)}</span></div>
+    <div class="sum"><span>Delivery (${z.name.split(" (")[0]})</span><span>${rp(z.fee)}</span></div>
+    ${asm ? `<div class="sum"><span>Assembly</span><span>${rp(asm)}</span></div>` : ""}
+    <div class="sum total"><span>Total</span><span>${rp(goods + z.fee + asm)}</span></div>
+    <p class="muted">Earliest delivery: <b>${addDays(z.days)}</b>.${z.real ? " Fee and lead time match what ikea.co.id showed for Bandung on 17 Dec 2026." : " Prototype estimate for this zone."}</p>`;
+}
+["pc", "qty", "asm"].forEach(i => $("#" + i).addEventListener("input", cost)); document.querySelectorAll("[name=ship]").forEach(r => r.addEventListener("change", cost)); cost();
 $("#add").onclick = () => { cart.add(p.id, Math.max(1, +$("#qty").value || 1)); $("#added").hidden = false; };
+
+// ---- F5: reviews + points ----
+function drawReviews() {
+  const all = store.get("reviews", {})[p.id] || [];
+  const avg = all.length ? all.reduce((a, r) => a + r.stars, 0) / all.length : 0;
+  $("#rating").innerHTML = all.length ? `<span style="color:#e3a008">${"★".repeat(Math.round(avg))}${"☆".repeat(5 - Math.round(avg))}</span> ${avg.toFixed(1)} from ${all.length} review(s) on this prototype` : "No reviews yet. Be the first and earn 50 points.";
+  $("#reviews").innerHTML = `<b>Reviews</b> <span class="badge">+50 points per review</span>
+    ${all.map(r => `<div class="review"><span class="s">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span> <b>${r.name}</b> <span class="muted">${new Date(r.at).toLocaleDateString("en-GB")}${r.room ? " · " + r.room : ""}</span><p style="margin:4px 0">${r.text}</p></div>`).join("") || `<p class="muted">Reviews written here stay in your browser. Real buyers' reviews would show here.</p>`}
+    <form id="rv" style="display:grid;gap:8px;margin-top:8px">
+      <div class="stars" id="st">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}" aria-label="${i} stars">★</button>`).join("")}</div>
+      <input id="rv-name" placeholder="Display name (no real name needed)" maxlength="30">
+      <select id="rv-room"><option value="">Where is it? (optional)</option><option>Studio / kos</option><option>Apartment</option><option>House</option></select>
+      <textarea id="rv-text" rows="3" placeholder="How does it look and feel in your room?" maxlength="400"></textarea>
+      <button class="btn" disabled id="rv-go">Post review</button></form>`;
+  let stars = 0;
+  $("#st").onclick = e => { if (!e.target.dataset.v) return; stars = +e.target.dataset.v; [...$("#st").children].forEach(b => b.classList.toggle("on", +b.dataset.v <= stars)); check(); };
+  const check = () => $("#rv-go").disabled = !(stars && $("#rv-text").value.trim().length >= 10);
+  $("#rv-text").oninput = check;
+  $("#rv").onsubmit = e => {
+    e.preventDefault();
+    const esc = t => t.replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
+    const db = store.get("reviews", {}); db[p.id] = [{ stars, name: esc($("#rv-name").value.trim() || "Guest"), room: $("#rv-room").value, text: esc($("#rv-text").value.trim()), at: new Date().toISOString() }, ...(db[p.id] || [])];
+    store.set("reviews", db);
+    rewards.earn(50, "Wrote a review", "rv-" + p.id); rewards.badge("reviewer");
+    if (Object.values(db).flat().length >= 3) rewards.badge("critic");
+    drawReviews();
+  };
+}
+drawReviews();
+
+// ---- F3 on product page: goes well with ----
+const profile = store.get("profile", null);
+const others = PRODUCTS.filter(o => o.id !== p.id && o.type !== p.type && (o.room === p.room || o.type === "shelf"))
+  .map(o => ({ o, s: styleScore(o, profile ? profile.styles : p.styles) + (o.colorName === p.colorName ? .3 : 0) }))
+  .sort((a, b) => b.s - a.s).slice(0, 3);
+$("#also").innerHTML = `<b>Goes well with</b> <span class="muted">${profile ? "based on your Room Match style" : "based on this item's style"}</span>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:8px">${others.map(x => card(x.o)).join("")}</div>`;
 </script>
 </body></html>
