@@ -17,7 +17,6 @@ UC = {  # id: (label, x, y, colour)
  "redeem": ("Redeem Voucher", AX, 770, GREEN),
  "track": ("Track Order", AX, 870, WHITE),
  "review": ("Write Review", AX, 970, GREEN),
- "fit": ("Check Wall Fit", BX, 140, BLUE),
  "human": ("Request Human Agent", BX, 240, WHITE),
  "cost": ("Estimate Delivery Cost", BX, 600, WHITE),
  "pay": ("Make Payment", BX, 700, WHITE),
@@ -32,7 +31,7 @@ ACT = {  # id: (label, x, y)  (y = head centre)
 ASSOC = [("guest", u) for u in ["browse", "ar", "ask", "match", "login", "cart", "checkout"]] + \
         [("member", u) for u in ["redeem", "track", "review"]] + \
         [("cs", "human"), ("ai", "ask"), ("ai", "match"), ("pg", "pay"), ("dp", "track"), ("adm", "admin")]
-DEP = [("fit", "ar", "extend"), ("human", "ask", "extend"), ("checkout", "cost", "include"),
+DEP = [("human", "ask", "extend"), ("checkout", "cost", "include"),
        ("checkout", "pay", "include"), ("review", "earn", "include"), ("redeem", "checkout", "extend")]
 BOX = (300, 40, 1180, 1130)
 
