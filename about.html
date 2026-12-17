@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | AOL CET IKEA (student prototype)</title>
+<meta name="description" content="Student concept prototype for a better furniture shopping website. Not affiliated with IKEA.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>About this prototype</h1>
+  <p><b>AOL CET IKEA</b> is a concept website made by Group 3 (BC81, Creativepreneurship, Binus University Bandung) for the Assessment of Learning in <i>Commercializing Emerging Technology</i>, 2026.</p>
+  <p class="note">This is a student project. It is not affiliated with, sponsored or endorsed by IKEA, Inter IKEA Systems B.V. or PT DFI Retail Nusantara Tbk. IKEA and product names belong to their owners. No real orders, payments or accounts. Data you enter stays in your own browser.</p>
+  <h2>Data sources</h2>
+  <ul id="srcs"></ul>
+  <h2>Credits</h2>
+  <ul><li>Product drawings and 3D models: made by the team from published measurements.</li></ul>
+</main>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>layout("about.html");</script>
+<script>$("#srcs").innerHTML = PRODUCTS.map(p => `<li>${p.name}, ${p.desc}: <a href="${p.src}" target="_blank" rel="noopener">ikea.co.id</a> (copied ${DATA_DATE})</li>`).join("");</script>
+</body></html>

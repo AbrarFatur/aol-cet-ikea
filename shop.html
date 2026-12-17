@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | AOL CET IKEA (student prototype)</title>
+<meta name="description" content="Student concept prototype for a better furniture shopping website. Not affiliated with IKEA.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>Shop</h1>
+  <div class="row"><input id="q" type="search" placeholder="Search sofa, bed, wardrobe..." style="flex:1;min-width:200px">
+    <select id="sort"><option value="">Sort: recommended</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+  <div class="filters" id="rooms"></div>
+  <p class="muted" id="count"></p>
+  <div class="grid" id="list"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>layout("shop.html");</script>
+<script>
+const rooms = [["", "All"], ["living", "Living room"], ["bedroom", "Bedroom"]];
+let room = qs("room") || "";
+function draw() {
+  const q = $("#q").value.toLowerCase().trim(), s = $("#sort").value;
+  let list = PRODUCTS.filter(p => (!room || p.room === room) && (!q || (p.name + " " + p.desc + " " + p.tags).toLowerCase().includes(q)));
+  if (s === "lo") list.sort((a, b) => a.price - b.price); if (s === "hi") list.sort((a, b) => b.price - a.price);
+  $("#rooms").innerHTML = rooms.map(([k, t]) => `<button class="chip ${k === room ? "on" : ""}" data-k="${k}">${t}</button>`).join("");
+  $("#count").textContent = list.length + " products";
+  $("#list").innerHTML = list.map(card).join("") || "<p>No products found.</p>";
+}
+$("#rooms").addEventListener("click", e => { if (e.target.dataset.k !== undefined) { room = e.target.dataset.k; draw(); } });
+$("#q").addEventListener("input", draw); $("#sort").addEventListener("change", draw);
+$("#q").value = qs("q") || ""; draw();
+</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | AOL CET IKEA (student prototype)</title>
+<meta name="description" content="Student concept prototype for a better furniture shopping website. Not affiliated with IKEA.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>See it in your room. Know the total. Then buy.</h1>
+    <p>A concept furniture store for small homes in Indonesia. Try sofas and wardrobes in your own room, ask a helper any time, and see delivery cost before you check out.</p>
+    <div class="btns"><a class="btn acc" href="room-match.html">Find furniture for my room</a><a class="btn alt" href="shop.html">Browse all</a></div>
+  </section>
+  <h2>Why shop here</h2>
+  <div class="tiles">
+    <div class="tile"><b>Try it in your room</b><p>View true-size 3D furniture through your phone camera (AR).</p></div>
+    <div class="tile"><b>Ask Home Assistant</b><p>Get answers about size, price and delivery, or reach a person.</p></div>
+    <div class="tile"><b>Room Match</b><p>Tell us your room size, style and budget. Get a matching set.</p></div>
+    <div class="tile"><b>Know your total now</b><p>Delivery fee and date on the product page, not at the last step.</p></div>
+  </div>
+  <h2>Popular for small homes</h2>
+  <div class="grid" id="popular"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>layout("index.html");</script>
+<script>$("#popular").innerHTML = ["klippan-sofa","malm-bed","kallax-2x4","kleppstad-2"].map(id => card(byId(id))).join("");</script>
+</body></html>

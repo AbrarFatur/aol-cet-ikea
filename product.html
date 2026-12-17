@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | AOL CET IKEA (student prototype)</title>
+<meta name="description" content="Student concept prototype for a better furniture shopping website. Not affiliated with IKEA.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="pdp"></main>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>layout("shop.html");</script>
+<script>
+const p = byId(qs("id")) || PRODUCTS[0];
+document.title = p.name + " " + p.desc + " | AOL CET IKEA (student prototype)";
+$("#pdp").innerHTML = `
+  <p class="muted"><a href="shop.html">Shop</a> / <a href="shop.html?room=${p.room}">${p.room === "living" ? "Living room" : "Bedroom"}</a></p>
+  <div class="pdp">
+    <div>
+      <div class="panel" style="padding:0;overflow:hidden">${drawProduct(p, 520)}</div>
+      <div class="panel" id="ar-slot"><b>Try it in your room</b><p class="muted">3D and AR view comes in the next stage.</p></div>
+    </div>
+    <div>
+      <h1 style="margin-bottom:0">${p.name}</h1><p style="margin-top:0">${p.desc}</p>
+      <div class="price">${p.was ? `<s>${rp(p.was)}</s> ` : ""}<strong style="font-size:1.6rem">${rp(p.price)}</strong></div>
+      ${p.bought ? `<p class="muted">${p.bought.toLocaleString("id-ID")} people have bought this item (ikea.co.id)</p>` : ""}
+      <div class="row" style="margin:12px 0"><input id="qty" type="number" min="1" value="1" style="width:80px"><button class="btn" id="add">Add to cart</button></div>
+      <p id="added" class="note" hidden>Added to cart. <a href="cart.html">Go to cart</a></p>
+      <div class="panel" id="cost-slot"><b>Delivery and total cost</b><p class="muted">Delivery calculator comes in the next stage. Assembly from ${rp(p.assembly)}.</p></div>
+      <div class="panel"><b>Measurements</b>
+        <table class="spec"><tr><td>Width</td><td>${p.w} cm</td></tr><tr><td>Depth / length</td><td>${p.d} cm</td></tr><tr><td>Height</td><td>${p.h} cm</td></tr><tr><td>Colour</td><td>${p.colorName}</td></tr></table>
+        <p class="muted">${p.note}</p></div>
+      <div class="panel" id="review-slot"><b>Reviews</b><p class="muted">Reviews and rewards come in the next stage.</p></div>
+      <p class="muted">Data source: <a href="${p.src}" target="_blank" rel="noopener">ikea.co.id</a>, copied ${DATA_DATE}.</p>
+    </div>
+  </div>`;
+$("#add").onclick = () => { cart.add(p.id, Math.max(1, +$("#qty").value || 1)); $("#added").hidden = false; };
+</script>
+</body></html>

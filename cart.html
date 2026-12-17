@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart | AOL CET IKEA (student prototype)</title>
+<meta name="description" content="Student concept prototype for a better furniture shopping website. Not affiliated with IKEA.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>Your cart</h1>
+  <div class="pdp"><div class="panel" id="lines"></div><div><div class="panel" id="summary"></div></div></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>layout("cart.html");</script>
+<script>
+function draw() {
+  const items = cart.items();
+  if (!items.length) { $("#lines").innerHTML = `<p>Your cart is empty.</p><a class="btn" href="shop.html">Start shopping</a>`; $("#summary").innerHTML = ""; return; }
+  $("#lines").innerHTML = items.map(i => { const p = byId(i.id); return `<div class="cart-line">${drawProduct(p, 90)}
+    <div><b>${p.name}</b><br><span class="muted">${p.desc}</span><br>${rp(p.price)}</div>
+    <div class="row"><input type="number" min="0" value="${i.qty}" data-id="${p.id}" style="width:64px"></div></div>`; }).join("");
+  $("#summary").innerHTML = `<b>Summary</b><div class="sum"><span>Products</span><span>${rp(cart.subtotal())}</span></div>
+    <p class="muted">Delivery and assembly are shown on each product page and confirmed at checkout.</p>
+    <a class="btn" href="checkout.html" style="width:100%;text-align:center">Checkout</a>`;
+}
+$("#lines").addEventListener("change", e => { if (e.target.dataset.id) { cart.setQty(e.target.dataset.id, Math.max(0, +e.target.value)); draw(); } });
+draw();
+</script>
+</body></html>
