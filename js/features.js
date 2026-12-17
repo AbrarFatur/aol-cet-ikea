@@ -80,7 +80,7 @@ function roomMatch({ room, length, width, styles, budget }) {
 const TRAIN = {
   greet: ["hi", "hello", "hai", "halo", "good morning", "selamat pagi", "hey there", "permisi"],
   price: ["how much is", "price of", "berapa harga", "harganya berapa", "cost of the sofa", "is it on sale", "ada diskon", "how expensive", "murah", "cheap", "mahal", "is it cheap", "price"],
-  size: ["how big is", "what size", "dimensions", "ukuran", "berapa ukurannya", "how wide", "lebar", "tinggi", "how tall", "measurements", "panjang"],
+  size: ["how big is", "what size", "dimensions", "ukuran", "berapa ukurannya", "how wide", "lebar", "tinggi", "how tall", "measurements", "panjang", "big enough", "is it big enough", "how many people can sit", "seat how many", "muat berapa orang", "cukup untuk 2 orang", "how deep"],
   fit: ["will it fit", "fit in my room", "muat tidak", "muat di kamar", "my wall is 200 cm", "space is 150 cm", "kamar saya 3x3", "does it fit", "cukup tidak"],
   delivery: ["delivery cost", "ongkir", "berapa ongkir", "ongkos kirim", "biaya kirim", "shipping fee", "how long delivery", "kapan sampai", "kirim ke bandung", "deliver to postal code", "kode pos", "pengiriman", "when will it arrive"],
   assembly: ["assembly", "rakit", "jasa rakit", "can you assemble", "pasang", "install", "who builds it", "perakitan"],
@@ -91,7 +91,7 @@ const TRAIN = {
   human: ["talk to a person", "real person", "customer service", "cs", "agent", "manusia", "hubungi admin", "complain", "komplain", "call me", "operator", "staff", "mau komplain", "bicara dengan cs", "chat admin", "human", "speak with human", "speak to someone", "orang asli", "live chat"],
   thanks: ["thanks", "thank you", "terima kasih", "makasih", "ok thanks", "mantap"]
 };
-const STOP = new Set("a an the is are am i me my it its to of for in on at with and or can could do does will would you your please this that be ya ga gak saya aku kamu yang di ke ini itu dan atau mau ingin bisa apa ada".split(" "));
+const STOP = new Set("a an the is are am i me my it its to of for in on at with and or can could do does will would you your please this that be ya ga gak saya aku kamu yang di ke ini itu dan atau mau ingin bisa apa ada what how".split(" "));
 const tok = s => { const w = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(x => x && !STOP.has(x)); return [...w, ...w.slice(1).map((x, i) => w[i] + "_" + x)]; };
 const nb = (() => {
   const vocab = new Set(), cnt = {}, tot = {}, docs = {};
