@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" font-family="Arial, Helvetica, sans-serif"><rect width="1500" height="760" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#555"/></marker></defs>
+<path d="M700,144 L700,200 L140,200 L140,264" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M700,144 L700,200 L420,200 L420,264" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M700,144 L700,200 L700,200 L700,264" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M700,144 L700,200 L980,200 L980,264" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M700,144 L700,200 L1260,200 L1260,264" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M700,144 L700,200 L1400,200 L1400,470 L1377,470" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="140" y1="334" x2="140" y2="434" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="700" y1="376" x2="700" y2="434" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M420,376 L420,470 L257,470" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<path d="M815,470 L845,470 L845,250 L980,250 L980,264" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<rect x="570.0" y="76" width="260" height="68" rx="8" fill="#23493e"/><text x="700" y="106" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Home</text><text x="700" y="130" text-anchor="middle" font-size="13" fill="#cfe">index.html</text>
+<rect x="25.0" y="266" width="230" height="68" rx="8" fill="#23493e"/><text x="140" y="296" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Shop</text><text x="140" y="320" text-anchor="middle" font-size="13" fill="#cfe">shop.html</text>
+<rect x="25.0" y="436" width="230" height="68" rx="8" fill="#23493e"/><text x="140" y="466" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Product</text><text x="140" y="490" text-anchor="middle" font-size="13" fill="#cfe">product.html</text>
+<rect x="25" y="516" width="230" height="28" rx="14" fill="#D6EAF8" stroke="#999"/><text x="140" y="535" text-anchor="middle" font-size="13"><tspan font-weight="bold">F1</tspan> 3D model, AR, wall-fit check</text>
+<rect x="25" y="550" width="230" height="28" rx="14" fill="#EAEAEA" stroke="#999"/><text x="140" y="569" text-anchor="middle" font-size="13"><tspan font-weight="bold">F4</tspan> Delivery, assembly, total</text>
+<rect x="25" y="584" width="230" height="28" rx="14" fill="#D5F5E3" stroke="#999"/><text x="140" y="603" text-anchor="middle" font-size="13"><tspan font-weight="bold">F5</tspan> Write review (+50 pts)</text>
+<rect x="25" y="618" width="230" height="28" rx="14" fill="#FDEBD0" stroke="#999"/><text x="140" y="637" text-anchor="middle" font-size="13"><tspan font-weight="bold">F3</tspan> Goes well with</text>
+<rect x="305.0" y="266" width="230" height="68" rx="8" fill="#23493e"/><text x="420" y="296" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Room Match</text><text x="420" y="320" text-anchor="middle" font-size="13" fill="#cfe">room-match.html</text>
+<rect x="305" y="346" width="230" height="28" rx="14" fill="#FDEBD0" stroke="#999"/><text x="420" y="365" text-anchor="middle" font-size="13"><tspan font-weight="bold">F3</tspan> Room size + style + budget sets</text>
+<rect x="585.0" y="266" width="230" height="68" rx="8" fill="#23493e"/><text x="700" y="296" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Cart</text><text x="700" y="320" text-anchor="middle" font-size="13" fill="#cfe">cart.html</text>
+<rect x="585" y="346" width="230" height="28" rx="14" fill="#EAEAEA" stroke="#999"/><text x="700" y="365" text-anchor="middle" font-size="13"><tspan font-weight="bold">F4</tspan> Estimated total from postal code</text>
+<rect x="585.0" y="436" width="230" height="68" rx="8" fill="#23493e"/><text x="700" y="466" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Checkout</text><text x="700" y="490" text-anchor="middle" font-size="13" fill="#cfe">checkout.html</text>
+<rect x="585" y="516" width="230" height="28" rx="14" fill="#EAEAEA" stroke="#999"/><text x="700" y="535" text-anchor="middle" font-size="13"><tspan font-weight="bold">F4</tspan> Final cost and delivery date</text>
+<rect x="585" y="550" width="230" height="28" rx="14" fill="#D5F5E3" stroke="#999"/><text x="700" y="569" text-anchor="middle" font-size="13"><tspan font-weight="bold">F5</tspan> Use voucher, earn points</text>
+<rect x="865.0" y="266" width="230" height="68" rx="8" fill="#23493e"/><text x="980" y="296" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Track Order</text><text x="980" y="320" text-anchor="middle" font-size="13" fill="#cfe">track.html</text>
+<rect x="865" y="346" width="230" height="28" rx="14" fill="#D5F5E3" stroke="#999"/><text x="980" y="365" text-anchor="middle" font-size="13"><tspan font-weight="bold">F5</tspan> Delivered: review link</text>
+<rect x="1145.0" y="266" width="230" height="68" rx="8" fill="#23493e"/><text x="1260" y="296" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">Rewards</text><text x="1260" y="320" text-anchor="middle" font-size="13" fill="#cfe">rewards.html</text>
+<rect x="1145" y="346" width="230" height="28" rx="14" fill="#D5F5E3" stroke="#999"/><text x="1260" y="365" text-anchor="middle" font-size="13"><tspan font-weight="bold">F5</tspan> Points, level, badges, voucher</text>
+<rect x="1145.0" y="436" width="230" height="68" rx="8" fill="#23493e"/><text x="1260" y="466" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">About</text><text x="1260" y="490" text-anchor="middle" font-size="13" fill="#cfe">about.html</text>
+<rect x="20" y="20" width="400" height="40" rx="20" fill="#FDEBD0" stroke="#999"/><text x="220" y="46" text-anchor="middle" font-size="14"><tspan font-weight="bold">F2</tspan> Home Assistant chat button on every page</text>
+<text x="20" y="700" font-size="13" fill="#555">Solid arrow: main menu link. Dashed arrow: next step in the journey (Room Match set to product or cart; order placed to Track Order).</text>
+<rect x="20" y="720" width="22" height="16" fill="#D6EAF8" stroke="#999"/><text x="50" y="733" font-size="13">F1 Try it in your room (3D + AR)</text>
+<rect x="310" y="720" width="22" height="16" fill="#FDEBD0" stroke="#999"/><text x="340" y="733" font-size="13">F2 Home Assistant chat (AI)</text>
+<rect x="600" y="720" width="22" height="16" fill="#FDEBD0" stroke="#999"/><text x="630" y="733" font-size="13">F3 Room Match (AI recommender)</text>
+<rect x="890" y="720" width="22" height="16" fill="#EAEAEA" stroke="#999"/><text x="920" y="733" font-size="13">F4 Know your total now</text>
+<rect x="1180" y="720" width="22" height="16" fill="#D5F5E3" stroke="#999"/><text x="1210" y="733" font-size="13">F5 Reviews, points and badges</text>
+</svg>

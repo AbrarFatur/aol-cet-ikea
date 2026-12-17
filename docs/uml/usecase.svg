@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1180" viewBox="0 0 1500 1180" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333" stroke-width="1.5"/></marker><marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#fff" stroke="#333" stroke-width="1.3"/></marker></defs>
+<rect width="1500" height="1180" fill="#fff"/>
+<rect x="300" y="40" width="880" height="1090" fill="none" stroke="#333" stroke-width="1.6" rx="4"/>
+<text x="740.0" y="66" text-anchor="middle" font-size="18" font-weight="bold">AOL CET IKEA (website)</text>
+<line x1="118.0" y1="360.0" x2="497.2" y2="135.4" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="360.0" x2="478.1" y2="223.5" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="360.0" x2="440.9" y2="306.4" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="360.0" x2="417.9" y2="374.2" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="360.0" x2="460.2" y2="449.2" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="360.0" x2="488.2" y2="535.4" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="360.0" x2="502.5" y2="624.2" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="850.0" x2="446.1" y2="787.8" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="850.0" x2="417.9" y2="864.2" stroke="#333" stroke-width="1.3"/>
+<line x1="118.0" y1="850.0" x2="464.4" y2="948.5" stroke="#333" stroke-width="1.3"/>
+<line x1="1362.0" y1="245.0" x2="1099.8" y2="241.6" stroke="#333" stroke-width="1.3"/>
+<line x1="1362.0" y1="450.0" x2="632.9" y2="308.1" stroke="#333" stroke-width="1.3"/>
+<line x1="1362.0" y1="450.0" x2="656.3" y2="389.9" stroke="#333" stroke-width="1.3"/>
+<line x1="1362.0" y1="705.0" x2="1099.8" y2="701.6" stroke="#333" stroke-width="1.3"/>
+<line x1="1362.0" y1="875.0" x2="665.0" y2="870.8" stroke="#333" stroke-width="1.3"/>
+<line x1="1362.0" y1="1085.0" x2="1099.8" y2="1081.6" stroke="#333" stroke-width="1.3"/>
+<line x1="869.6" y1="154.5" x2="645.4" y2="185.5" stroke="#333" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<text x="757.5" y="164.0" text-anchor="middle" font-size="14" fill="#333">«extend»</text>
+<line x1="864.7" y1="252.7" x2="650.3" y2="277.3" stroke="#333" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<text x="757.5" y="259.0" text-anchor="middle" font-size="14" fill="#333">«extend»</text>
+<line x1="650.3" y1="637.3" x2="864.7" y2="612.7" stroke="#333" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<text x="757.5" y="619.0" text-anchor="middle" font-size="14" fill="#333">«include»</text>
+<line x1="650.3" y1="662.7" x2="864.7" y2="687.3" stroke="#333" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<text x="757.5" y="669.0" text-anchor="middle" font-size="14" fill="#333">«include»</text>
+<line x1="665.0" y1="970.0" x2="850.0" y2="970.0" stroke="#333" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<text x="757.5" y="964.0" text-anchor="middle" font-size="14" fill="#333">«include»</text>
+<line x1="540.0" y1="743.0" x2="540.0" y2="677.0" stroke="#333" stroke-width="1.3" stroke-dasharray="7,5" marker-end="url(#open)"/>
+<text x="548.0" y="704.0" text-anchor="start" font-size="14" fill="#333">«extend»</text>
+<line x1="90" y1="800" x2="90" y2="425" stroke="#333" stroke-width="1.3" marker-end="url(#tri)"/>
+<ellipse cx="540" cy="110" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="115" text-anchor="middle" font-size="15">Browse Products</text>
+<ellipse cx="540" cy="200" rx="125.0" ry="27.0" fill="#D6EAF8" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="205" text-anchor="middle" font-size="15">View Product in 3D and AR</text>
+<ellipse cx="540" cy="290" rx="125.0" ry="27.0" fill="#FDEBD0" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="295" text-anchor="middle" font-size="15">Ask Home Assistant</text>
+<ellipse cx="540" cy="380" rx="125.0" ry="27.0" fill="#FDEBD0" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="385" text-anchor="middle" font-size="15">Get Room Match Set</text>
+<ellipse cx="540" cy="470" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="475" text-anchor="middle" font-size="15">Register / Log In</text>
+<ellipse cx="540" cy="560" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="565" text-anchor="middle" font-size="15">Manage Cart</text>
+<ellipse cx="540" cy="650" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="655" text-anchor="middle" font-size="15">Checkout Order</text>
+<ellipse cx="540" cy="770" rx="125.0" ry="27.0" fill="#D5F5E3" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="775" text-anchor="middle" font-size="15">Redeem Voucher</text>
+<ellipse cx="540" cy="870" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="875" text-anchor="middle" font-size="15">Track Order</text>
+<ellipse cx="540" cy="970" rx="125.0" ry="27.0" fill="#D5F5E3" stroke="#333" stroke-width="1.3"/>
+<text x="540" y="975" text-anchor="middle" font-size="15">Write Review</text>
+<ellipse cx="975" cy="140" rx="125.0" ry="27.0" fill="#D6EAF8" stroke="#333" stroke-width="1.3"/>
+<text x="975" y="145" text-anchor="middle" font-size="15">Check Wall Fit</text>
+<ellipse cx="975" cy="240" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="975" y="245" text-anchor="middle" font-size="15">Request Human Agent</text>
+<ellipse cx="975" cy="600" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="975" y="605" text-anchor="middle" font-size="15">Estimate Delivery Cost</text>
+<ellipse cx="975" cy="700" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="975" y="705" text-anchor="middle" font-size="15">Make Payment</text>
+<ellipse cx="975" cy="970" rx="125.0" ry="27.0" fill="#D5F5E3" stroke="#333" stroke-width="1.3"/>
+<text x="975" y="975" text-anchor="middle" font-size="15">Earn Points and Badges</text>
+<ellipse cx="975" cy="1080" rx="125.0" ry="27.0" fill="#FFFFFF" stroke="#333" stroke-width="1.3"/>
+<text x="975" y="1085" text-anchor="middle" font-size="15">Manage Products and 3D Models</text>
+<g stroke="#333" stroke-width="2" fill="none"><circle cx="90" cy="310" r="14" fill="#fff"/><line x1="90" y1="324" x2="90" y2="370"/><line x1="66" y1="340" x2="114" y2="340"/><line x1="90" y1="370" x2="70" y2="402"/><line x1="90" y1="370" x2="110" y2="402"/></g>
+<text x="90" y="424" text-anchor="middle" font-size="15" font-weight="bold">Guest Visitor</text>
+<g stroke="#333" stroke-width="2" fill="none"><circle cx="90" cy="800" r="14" fill="#fff"/><line x1="90" y1="814" x2="90" y2="860"/><line x1="66" y1="830" x2="114" y2="830"/><line x1="90" y1="860" x2="70" y2="892"/><line x1="90" y1="860" x2="110" y2="892"/></g>
+<text x="90" y="914" text-anchor="middle" font-size="15" font-weight="bold">Registered Member</text>
+<g stroke="#333" stroke-width="2" fill="none"><circle cx="1390" cy="195" r="14" fill="#fff"/><line x1="1390" y1="209" x2="1390" y2="255"/><line x1="1366" y1="225" x2="1414" y2="225"/><line x1="1390" y1="255" x2="1370" y2="287"/><line x1="1390" y1="255" x2="1410" y2="287"/></g>
+<text x="1390" y="309" text-anchor="middle" font-size="15" font-weight="bold">Customer Service Staff</text>
+<g stroke="#333" stroke-width="2" fill="none"><circle cx="1390" cy="400" r="14" fill="#fff"/><line x1="1390" y1="414" x2="1390" y2="460"/><line x1="1366" y1="430" x2="1414" y2="430"/><line x1="1390" y1="460" x2="1370" y2="492"/><line x1="1390" y1="460" x2="1410" y2="492"/></g>
+<text x="1390" y="514" text-anchor="middle" font-size="15" font-weight="bold">AI Engine (in-browser)</text>
+<g stroke="#333" stroke-width="2" fill="none"><circle cx="1390" cy="655" r="14" fill="#fff"/><line x1="1390" y1="669" x2="1390" y2="715"/><line x1="1366" y1="685" x2="1414" y2="685"/><line x1="1390" y1="715" x2="1370" y2="747"/><line x1="1390" y1="715" x2="1410" y2="747"/></g>
+<text x="1390" y="769" text-anchor="middle" font-size="15" font-weight="bold">Payment Gateway</text>
+<g stroke="#333" stroke-width="2" fill="none"><circle cx="1390" cy="825" r="14" fill="#fff"/><line x1="1390" y1="839" x2="1390" y2="885"/><line x1="1366" y1="855" x2="1414" y2="855"/><line x1="1390" y1="885" x2="1370" y2="917"/><line x1="1390" y1="885" x2="1410" y2="917"/></g>
+<text x="1390" y="939" text-anchor="middle" font-size="15" font-weight="bold">Delivery Partner</text>
+<g stroke="#333" stroke-width="2" fill="none"><circle cx="1390" cy="1035" r="14" fill="#fff"/><line x1="1390" y1="1049" x2="1390" y2="1095"/><line x1="1366" y1="1065" x2="1414" y2="1065"/><line x1="1390" y1="1095" x2="1370" y2="1127"/><line x1="1390" y1="1095" x2="1410" y2="1127"/></g>
+<text x="1390" y="1149" text-anchor="middle" font-size="15" font-weight="bold">Admin</text>
+<rect x="20" y="960" width="262" height="160" fill="#fafafa" stroke="#999"/><text x="30" y="984" font-size="15" font-weight="bold">Legend</text>
+<ellipse cx="50" cy="1008" rx="18" ry="10" fill="#D6EAF8" stroke="#333"/><text x="78" y="1013" font-size="14">3D and WebAR</text>
+<ellipse cx="50" cy="1036" rx="18" ry="10" fill="#FDEBD0" stroke="#333"/><text x="78" y="1041" font-size="14">AI (chatbot, recommender)</text>
+<ellipse cx="50" cy="1064" rx="18" ry="10" fill="#D5F5E3" stroke="#333"/><text x="78" y="1069" font-size="14">Gamification</text>
+<ellipse cx="50" cy="1092" rx="18" ry="10" fill="#FFFFFF" stroke="#333"/><text x="78" y="1097" font-size="14">Core function</text>
+</svg>
