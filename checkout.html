@@ -9,9 +9,64 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main><h1>Checkout</h1><p>Simulated checkout. No real payment.</p><p class="note">This page is built in a later stage of the prototype.</p><a class="btn" href="shop.html">Back to shop</a></main>
+<main>
+  <h1>Checkout</h1>
+  <p class="note">Simulated checkout for a class project. Please do not type real personal data. Nothing is sent or charged; everything stays in this browser.</p>
+  <div class="pdp">
+    <form id="co" style="display:grid;gap:14px">
+      <div class="panel"><b>1. Who is buying?</b>
+        <div class="row" style="margin-top:8px"><label class="row"><input type="radio" name="who" value="guest" checked> Guest checkout</label><label class="row"><input type="radio" name="who" value="member"> Member (earn points)</label></div>
+        <input id="nick" placeholder="Display name, e.g. Nadia (demo)" maxlength="30" style="margin-top:8px;width:100%"></div>
+      <div class="panel"><b>2. Delivery</b>
+        <div class="row" style="margin-top:8px"><input id="pc" inputmode="numeric" maxlength="5" placeholder="Postal code" style="width:150px"><input id="city" placeholder="City (demo)" style="flex:1"></div>
+        <label class="row" style="margin-top:8px"><input type="checkbox" id="asm"> Add assembly for each item (from Rp99.000)</label>
+        <p class="muted" id="zone"></p></div>
+      <div class="panel"><b>3. Payment (simulation)</b>
+        <div style="display:grid;gap:6px;margin-top:8px">
+          <label class="row"><input type="radio" name="pay" value="Virtual account" checked> Bank virtual account</label>
+          <label class="row"><input type="radio" name="pay" value="E-wallet / QRIS"> E-wallet / QRIS</label>
+          <label class="row"><input type="radio" name="pay" value="0% credit card instalment"> 0% credit card instalment</label>
+          <label class="row"><input type="radio" name="pay" value="Paylater"> Paylater (non credit card)</label></div>
+        <p class="muted">No card or account numbers are asked. In a real launch this step goes to a licensed payment gateway.</p></div>
+      <button class="btn acc" id="place">Place order (demo)</button>
+    </form>
+    <div><div class="panel" id="sum"></div></div>
+  </div>
+</main>
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 <script src="js/features.js"></script>
 <script>layout("checkout.html");</script>
+<script>
+if (!cart.items().length) $("main").innerHTML = `<h1>Checkout</h1><p>Your cart is empty.</p><a class="btn" href="shop.html">Go shopping</a>`;
+else {
+$("#pc").value = store.get("postal", "");
+function calc() {
+  const items = cart.items(), qty = cart.count(), z = zoneFor($("#pc").value), v = store.get("voucher", null);
+  const goods = cart.subtotal(), del = z ? z.fee : 0, asm = $("#asm").checked ? ASSEMBLY_FROM * qty : 0, disc = v ? v.value : 0;
+  const total = Math.max(0, goods + del + asm - disc);
+  $("#zone").innerHTML = z ? `Delivery zone: ${z.name}. Earliest delivery <b>${addDays(z.days)}</b>.${z.real ? "" : " (prototype estimate)"}` : "Enter a 5-digit postal code.";
+  $("#sum").innerHTML = `<b>Order summary</b>${items.map(i => { const p = byId(i.id); return `<div class="sum"><span>${i.qty} × ${p.name}</span><span>${rp(p.price * i.qty)}</span></div>`; }).join("")}
+    <div class="sum"><span>Delivery</span><span>${z ? rp(del) : "–"}</span></div>${asm ? `<div class="sum"><span>Assembly</span><span>${rp(asm)}</span></div>` : ""}
+    ${v ? `<div class="sum"><span>Voucher ${v.code}</span><span>−${rp(disc)}</span></div>` : ""}
+    <div class="sum total"><span>Total</span><span>${rp(total)}</span></div>
+    <p class="muted">Members earn ${Math.floor(total / 10000)} points for this order.</p>`;
+  $("#place").disabled = !z;
+  return { goods, del, asm, disc, total, z };
+}
+["pc", "asm"].forEach(i => $("#" + i).addEventListener("input", calc)); calc();
+$("#co").onsubmit = e => {
+  e.preventDefault(); const c = calc(); if (!c.z) return;
+  const member = document.querySelector("[name=who]:checked").value === "member";
+  const id = "AOL-" + Date.now().toString().slice(-8);
+  const order = { id, at: new Date().toISOString(), items: cart.items(), total: c.total, pay: document.querySelector("[name=pay]:checked").value,
+    pc: $("#pc").value, eta: addDays(c.z.days), days: c.z.days, member, nick: ($("#nick").value.trim() || "Guest").replace(/[<>&]/g, ""), step: 0 };
+  store.set("orders", [order, ...store.get("orders", [])]);
+  if (c.disc) store.set("voucher", null);
+  if (member) { rewards.earn(Math.floor(c.total / 10000), "Order " + id); rewards.badge("buyer"); }
+  cart.clear();
+  location.href = "track.html?id=" + id + "&new=1";
+};
+}
+</script>
 </body></html>

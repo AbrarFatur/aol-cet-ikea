@@ -9,9 +9,29 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main><h1>Track Order</h1><p>Follow your order from packing to delivery.</p><p class="note">This page is built in a later stage of the prototype.</p><a class="btn" href="shop.html">Back to shop</a></main>
+<main>
+  <h1>Track your order</h1>
+  <div id="orders"></div>
+</main>
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 <script src="js/features.js"></script>
 <script>layout("track.html");</script>
+<script>
+const STEPS = ["Order confirmed", "Packed at warehouse", "On the way", "Out for delivery", "Delivered"];
+function draw() {
+  const orders = store.get("orders", []), sel = qs("id");
+  if (!orders.length) { $("#orders").innerHTML = `<p>No orders yet.</p><a class="btn" href="shop.html">Start shopping</a>`; return; }
+  $("#orders").innerHTML = (qs("new") ? `<p class="note">Thank you! Your demo order is placed. No payment was taken.</p>` : "") + orders.map(o => `
+   <div class="panel" ${o.id === sel ? 'style="border-color:var(--acc)"' : ""}>
+    <div class="row" style="justify-content:space-between"><b>${o.id}</b><span class="badge">${STEPS[o.step]}</span></div>
+    <p class="muted">${new Date(o.at).toLocaleString("en-GB")} · ${o.items.map(i => i.qty + " × " + byId(i.id).name).join(", ")} · ${rp(o.total)} · ${o.pay} · to ${o.pc}</p>
+    <ol class="track">${STEPS.map((s, i) => `<li class="${i <= o.step ? "done" : ""}">${s}${i === 4 ? ` <span class="muted">(estimated ${o.eta})</span>` : ""}</li>`).join("")}</ol>
+    ${o.step < 4 ? `<button class="btn alt" data-next="${o.id}">Simulate next step (demo)</button>` :
+      `<p>Delivered. How does it look in your room? ${o.items.map(i => `<a class="btn acc" style="padding:6px 12px" href="product.html?id=${i.id}#reviews">Review ${byId(i.id).name} (+50 pts)</a>`).join(" ")}</p>`}
+   </div>`).join("");
+}
+$("#orders").onclick = e => { const id = e.target.dataset.next; if (!id) return; const os = store.get("orders", []); const o = os.find(x => x.id === id); o.step = Math.min(4, o.step + 1); store.set("orders", os); draw(); };
+draw();
+</script>
 </body></html>

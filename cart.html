@@ -25,7 +25,7 @@ function draw() {
     <div><b>${p.name}</b><br><span class="muted">${p.desc}</span><br>${rp(p.price)}</div>
     <div class="row"><input type="number" min="0" value="${i.qty}" data-id="${p.id}" style="width:64px"></div></div>`; }).join("");
   $("#summary").innerHTML = `<b>Summary</b><div class="sum"><span>Products</span><span>${rp(cart.subtotal())}</span></div>
-    <p class="muted">Delivery and assembly are shown on each product page and confirmed at checkout.</p>
+    ${(() => { const z = zoneFor(store.get("postal", "")); return z ? `<div class="sum"><span>Delivery to ${store.get("postal")}</span><span>${rp(z.fee)}</span></div><div class="sum total"><span>Estimated total</span><span>${rp(cart.subtotal() + z.fee)}</span></div><p class="muted">Earliest delivery ${addDays(z.days)}. Assembly can be added at checkout.</p>` : `<p class="muted">Add your postal code on a product page or at checkout to see delivery.</p>`; })()}
     <a class="btn" href="checkout.html" style="width:100%;text-align:center">Checkout</a>`;
 }
 $("#lines").addEventListener("change", e => { if (e.target.dataset.id) { cart.setQty(e.target.dataset.id, Math.max(0, +e.target.value)); draw(); } });

@@ -79,3 +79,8 @@ model-viewer { width: 100%; height: 360px; background: #f3f1ec; border-radius: 1
 .set { display: grid; gap: 10px; }
 .set-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 @media (max-width: 760px) { .set-items { grid-template-columns: 1fr; } }
+ol.track { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; counter-reset: s; }
+ol.track li { position: relative; padding-top: 30px; font-size: .85rem; color: var(--mut); text-align: center; }
+ol.track li::before { counter-increment: s; content: counter(s); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; border-radius: 50%; background: #e7e4dc; color: #555; display: grid; place-items: center; font-weight: 700; font-size: .8rem; }
+ol.track li.done { color: var(--ink); font-weight: 600; } ol.track li.done::before { background: var(--pri); color: #fff; content: "✓"; }
+@media (max-width: 600px) { ol.track { grid-template-columns: 1fr; text-align: left; } ol.track li { text-align: left; padding: 0 0 0 32px; } ol.track li::before { left: 0; transform: none; } }
